@@ -1,0 +1,24 @@
+# Secrets — NEVER commit
+.env
+apikey.txt
+*.key
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
+
+# Test artifacts
+.pytest_cache/
+*.log
+
+# Organizer-provided reference materials (not redistributed)
+Docs/*.pdf

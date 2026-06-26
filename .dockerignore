@@ -1,0 +1,13 @@
+.venv/
+venv/
+__pycache__/
+*.pyc
+.env
+apikey.txt
+tests/
+*.pdf
+*.log
+.git/
+.gitignore
+IMPLEMENTATION.md
+sample_outputs.json

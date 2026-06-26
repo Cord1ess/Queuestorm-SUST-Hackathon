@@ -1,0 +1,424 @@
+[
+  {
+    "id": "SAMPLE-01",
+    "used_llm": true,
+    "input": {
+      "ticket_id": "TKT-001",
+      "complaint": "I sent 5000 taka to a wrong number around 2pm today. The number was supposed to be 01712345678 but I think I typed it wrong. The person isn't responding to my call. Please help me get my money back.",
+      "language": "en",
+      "channel": "in_app_chat",
+      "user_type": "customer",
+      "campaign_context": "boishakh_bonanza_day_1",
+      "transaction_history": [
+        {
+          "transaction_id": "TXN-9101",
+          "timestamp": "2026-04-14T14:08:22Z",
+          "type": "transfer",
+          "amount": 5000,
+          "counterparty": "+8801719876543",
+          "status": "completed"
+        },
+        {
+          "transaction_id": "TXN-9087",
+          "timestamp": "2026-04-13T18:12:00Z",
+          "type": "cash_in",
+          "amount": 10000,
+          "counterparty": "AGENT-512",
+          "status": "completed"
+        }
+      ]
+    },
+    "output": {
+      "ticket_id": "TKT-001",
+      "relevant_transaction_id": "TXN-9101",
+      "evidence_verdict": "consistent",
+      "case_type": "wrong_transfer",
+      "severity": "high",
+      "department": "dispute_resolution",
+      "agent_summary": "The customer claims to have sent 5000 taka to a wrong number around 2pm today. The transaction history shows a completed transfer of 5000 taka to +8801719876543 at 14:08:22Z.",
+      "recommended_next_action": "Verify TXN-9101 details with the customer and proceed per the wrong-transfer dispute workflow. Flag for human review.",
+      "customer_reply": "We have noted your concern about transaction TXN-9101. Our dispute team will review the case carefully and contact you through official support channels. Please never share your PIN, OTP, or password with anyone.",
+      "human_review_required": true,
+      "confidence": 0.9,
+      "reason_codes": [
+        "wrong_recipient"
+      ]
+    }
+  },
+  {
+    "id": "SAMPLE-02",
+    "used_llm": true,
+    "input": {
+      "ticket_id": "TKT-002",
+      "complaint": "I sent 2000 to the wrong person by mistake. Please reverse it.",
+      "language": "en",
+      "channel": "in_app_chat",
+      "user_type": "customer",
+      "transaction_history": [
+        {
+          "transaction_id": "TXN-9202",
+          "timestamp": "2026-04-14T11:30:00Z",
+          "type": "transfer",
+          "amount": 2000,
+          "counterparty": "+8801812345678",
+          "status": "completed"
+        },
+        {
+          "transaction_id": "TXN-9180",
+          "timestamp": "2026-04-10T09:15:00Z",
+          "type": "transfer",
+          "amount": 2500,
+          "counterparty": "+8801812345678",
+          "status": "completed"
+        },
+        {
+          "transaction_id": "TXN-9145",
+          "timestamp": "2026-04-05T17:45:00Z",
+          "type": "transfer",
+          "amount": 1500,
+          "counterparty": "+8801812345678",
+          "status": "completed"
+        }
+      ]
+    },
+    "output": {
+      "ticket_id": "TKT-002",
+      "relevant_transaction_id": "TXN-9202",
+      "evidence_verdict": "inconsistent",
+      "case_type": "wrong_transfer",
+      "severity": "high",
+      "department": "dispute_resolution",
+      "agent_summary": "The customer claims to have sent 2000 to the wrong person, but has sent transfers to this counterparty multiple times before.",
+      "recommended_next_action": "Verify TXN-9202 details with the customer and proceed per the wrong-transfer dispute workflow. Flag for human review.",
+      "customer_reply": "We have noted your concern about transaction TXN-9202. Our dispute team will review the case carefully and contact you through official support channels. Please never share your PIN, OTP, or password with anyone.",
+      "human_review_required": true,
+      "confidence": 0.8,
+      "reason_codes": [
+        "multiple_transfers_to_same_counterparty"
+      ]
+    }
+  },
+  {
+    "id": "SAMPLE-03",
+    "used_llm": true,
+    "input": {
+      "ticket_id": "TKT-003",
+      "complaint": "I tried to pay 1200 taka for my mobile recharge but the app showed failed. But my balance was deducted! Please refund my money.",
+      "language": "en",
+      "channel": "in_app_chat",
+      "user_type": "customer",
+      "transaction_history": [
+        {
+          "transaction_id": "TXN-9301",
+          "timestamp": "2026-04-14T16:00:00Z",
+          "type": "payment",
+          "amount": 1200,
+          "counterparty": "MERCHANT-MOBILE-OP",
+          "status": "failed"
+        }
+      ]
+    },
+    "output": {
+      "ticket_id": "TKT-003",
+      "relevant_transaction_id": "TXN-9301",
+      "evidence_verdict": "consistent",
+      "case_type": "payment_failed",
+      "severity": "high",
+      "department": "payments_ops",
+      "agent_summary": "The customer's mobile recharge payment of 1200 taka failed, but their balance was deducted. The transaction history shows a matching failed payment.",
+      "recommended_next_action": "Investigate TXN-9301 ledger status. If balance was deducted on a failed payment, follow the standard reversal flow within SLA.",
+      "customer_reply": "We have noted that transaction TXN-9301 may have caused an unexpected balance deduction. Our payments team will review the case and any eligible amount will be returned through official channels. Please never share your PIN, OTP, or password with anyone.",
+      "human_review_required": false,
+      "confidence": 0.9,
+      "reason_codes": [
+        "failed_payment",
+        "balance_deducted"
+      ]
+    }
+  },
+  {
+    "id": "SAMPLE-04",
+    "used_llm": true,
+    "input": {
+      "ticket_id": "TKT-004",
+      "complaint": "I paid 500 to a merchant for a product but I changed my mind and don't want it anymore. Please refund my 500 taka.",
+      "language": "en",
+      "channel": "in_app_chat",
+      "user_type": "customer",
+      "transaction_history": [
+        {
+          "transaction_id": "TXN-9401",
+          "timestamp": "2026-04-14T13:00:00Z",
+          "type": "payment",
+          "amount": 500,
+          "counterparty": "MERCHANT-7821",
+          "status": "completed"
+        }
+      ]
+    },
+    "output": {
+      "ticket_id": "TKT-004",
+      "relevant_transaction_id": "TXN-9401",
+      "evidence_verdict": "consistent",
+      "case_type": "refund_request",
+      "severity": "low",
+      "department": "customer_support",
+      "agent_summary": "Customer is requesting a refund for a completed payment of 500 taka to a merchant.",
+      "recommended_next_action": "Inform the customer that refund eligibility depends on the merchant's policy. Provide guidance on official ways to request a refund. Do not promise a refund.",
+      "customer_reply": "Thank you for reaching out. Refunds for completed merchant payments depend on the merchant's own policy. We recommend contacting the merchant directly through official means. If you need help, please reply and we will guide you. Please never share your PIN, OTP, or password with anyone.",
+      "human_review_required": false,
+      "confidence": 0.9,
+      "reason_codes": [
+        "refund_request"
+      ]
+    }
+  },
+  {
+    "id": "SAMPLE-05",
+    "used_llm": true,
+    "input": {
+      "ticket_id": "TKT-005",
+      "complaint": "Someone called me saying they are from bKash and asked for my OTP. They said my account will be blocked if I don't share it. Is this real? I haven't shared anything yet.",
+      "language": "en",
+      "channel": "call_center",
+      "user_type": "customer",
+      "transaction_history": []
+    },
+    "output": {
+      "ticket_id": "TKT-005",
+      "relevant_transaction_id": null,
+      "evidence_verdict": "insufficient_data",
+      "case_type": "phishing_or_social_engineering",
+      "severity": "critical",
+      "department": "fraud_risk",
+      "agent_summary": "Customer received a suspicious call claiming to be from bKash, requesting OTP.",
+      "recommended_next_action": "Escalate to fraud_risk immediately. Confirm to the customer that the company never asks for OTP/PIN. Log the reported contact for fraud pattern analysis.",
+      "customer_reply": "Thank you for reaching out before sharing any information. We never ask for your PIN, OTP, or password under any circumstances. Please do not share these with anyone, even if they claim to be from us. Our fraud team has been notified of this incident.",
+      "human_review_required": true,
+      "confidence": 0.9,
+      "reason_codes": [
+        "suspicious_call",
+        "otp_phishing"
+      ]
+    }
+  },
+  {
+    "id": "SAMPLE-06",
+    "used_llm": true,
+    "input": {
+      "ticket_id": "TKT-006",
+      "complaint": "Something is wrong with my money. Please check.",
+      "language": "en",
+      "channel": "in_app_chat",
+      "user_type": "customer",
+      "transaction_history": [
+        {
+          "transaction_id": "TXN-9601",
+          "timestamp": "2026-04-13T10:00:00Z",
+          "type": "cash_in",
+          "amount": 3000,
+          "counterparty": "AGENT-220",
+          "status": "completed"
+        },
+        {
+          "transaction_id": "TXN-9602",
+          "timestamp": "2026-04-12T15:30:00Z",
+          "type": "transfer",
+          "amount": 800,
+          "counterparty": "+8801911223344",
+          "status": "completed"
+        }
+      ]
+    },
+    "output": {
+      "ticket_id": "TKT-006",
+      "relevant_transaction_id": null,
+      "evidence_verdict": "insufficient_data",
+      "case_type": "other",
+      "severity": "low",
+      "department": "customer_support",
+      "agent_summary": "The customer has reported an issue with their money, but the complaint is vague and does not provide enough information to identify a specific transaction.",
+      "recommended_next_action": "Reply to the customer requesting specific details: which transaction, what amount, what went wrong, and approximate time.",
+      "customer_reply": "Thank you for reaching out. To help you faster, please share the transaction ID, the amount involved, and a short description of what went wrong. Please never share your PIN, OTP, or password with anyone.",
+      "human_review_required": false,
+      "confidence": 0.5,
+      "reason_codes": [
+        "vague_complaint"
+      ]
+    }
+  },
+  {
+    "id": "SAMPLE-07",
+    "used_llm": true,
+    "input": {
+      "ticket_id": "TKT-007",
+      "complaint": "আমি আজ সকালে এজেন্টের কাছে ২০০০ টাকা ক্যাশ ইন করেছি কিন্তু আমার ব্যালেন্সে টাকা আসেনি। এজেন্ট বলছে টাকা পাঠিয়েছে কিন্তু আমি দেখছি না।",
+      "language": "bn",
+      "channel": "call_center",
+      "user_type": "customer",
+      "transaction_history": [
+        {
+          "transaction_id": "TXN-9701",
+          "timestamp": "2026-04-14T09:30:00Z",
+          "type": "cash_in",
+          "amount": 2000,
+          "counterparty": "AGENT-318",
+          "status": "pending"
+        }
+      ]
+    },
+    "output": {
+      "ticket_id": "TKT-007",
+      "relevant_transaction_id": "TXN-9701",
+      "evidence_verdict": "consistent",
+      "case_type": "agent_cash_in_issue",
+      "severity": "high",
+      "department": "agent_operations",
+      "agent_summary": "The customer claims they did a cash-in of 2000 at an agent but the balance is not updated. The transaction is pending.",
+      "recommended_next_action": "Investigate TXN-9701 pending status with agent operations. Confirm the settlement state and resolve within the standard cash-in SLA.",
+      "customer_reply": "আপনার লেনদেন TXN-9701 এর বিষয়ে আমরা অবগত হয়েছি। আমাদের এজেন্ট অপারেশন্স দল এটি দ্রুত যাচাই করবে এবং অফিসিয়াল চ্যানেলে আপনাকে জানাবে। অনুগ্রহ করে আপনার পিন, ওটিপি বা পাসওয়ার্ড কারো সাথে শেয়ার করবেন না।",
+      "human_review_required": true,
+      "confidence": 0.8,
+      "reason_codes": [
+        "cash_in_issue",
+        "pending_transaction"
+      ]
+    }
+  },
+  {
+    "id": "SAMPLE-08",
+    "used_llm": true,
+    "input": {
+      "ticket_id": "TKT-008",
+      "complaint": "I sent 1000 to my brother yesterday but he says he didn't get it. Please check.",
+      "language": "en",
+      "channel": "in_app_chat",
+      "user_type": "customer",
+      "transaction_history": [
+        {
+          "transaction_id": "TXN-9801",
+          "timestamp": "2026-04-13T11:20:00Z",
+          "type": "transfer",
+          "amount": 1000,
+          "counterparty": "+8801712001122",
+          "status": "completed"
+        },
+        {
+          "transaction_id": "TXN-9802",
+          "timestamp": "2026-04-13T19:45:00Z",
+          "type": "transfer",
+          "amount": 1000,
+          "counterparty": "+8801812334455",
+          "status": "completed"
+        },
+        {
+          "transaction_id": "TXN-9803",
+          "timestamp": "2026-04-13T20:10:00Z",
+          "type": "transfer",
+          "amount": 1000,
+          "counterparty": "+8801712001122",
+          "status": "failed"
+        }
+      ]
+    },
+    "output": {
+      "ticket_id": "TKT-008",
+      "relevant_transaction_id": null,
+      "evidence_verdict": "insufficient_data",
+      "case_type": "wrong_transfer",
+      "severity": "medium",
+      "department": "dispute_resolution",
+      "agent_summary": "The customer claims a transfer of 1000 to their brother was not received, and there is a matching completed transfer in the history.",
+      "recommended_next_action": "Reply to the customer requesting specific details: which transaction, what amount, what went wrong, and approximate time.",
+      "customer_reply": "Thank you for reaching out. To help you faster, please share the transaction ID, the amount involved, and a short description of what went wrong. Please never share your PIN, OTP, or password with anyone.",
+      "human_review_required": false,
+      "confidence": 0.8,
+      "reason_codes": [
+        "transfer_not_received"
+      ]
+    }
+  },
+  {
+    "id": "SAMPLE-09",
+    "used_llm": false,
+    "input": {
+      "ticket_id": "TKT-009",
+      "complaint": "I am a merchant. My yesterday's sales of 15000 taka have not been settled to my account. Settlement usually happens by 11am next day. Please check.",
+      "language": "en",
+      "channel": "merchant_portal",
+      "user_type": "merchant",
+      "transaction_history": [
+        {
+          "transaction_id": "TXN-9901",
+          "timestamp": "2026-04-13T18:00:00Z",
+          "type": "settlement",
+          "amount": 15000,
+          "counterparty": "MERCHANT-SELF",
+          "status": "pending"
+        }
+      ]
+    },
+    "output": {
+      "ticket_id": "TKT-009",
+      "relevant_transaction_id": "TXN-9901",
+      "evidence_verdict": "consistent",
+      "case_type": "merchant_settlement_delay",
+      "severity": "medium",
+      "department": "merchant_operations",
+      "agent_summary": "Merchant reports settlement TXN-9901 of 15000 BDT delayed beyond the expected window.",
+      "recommended_next_action": "Route to merchant_operations to verify the settlement batch status for TXN-9901. If delayed, communicate a revised ETA to the merchant.",
+      "customer_reply": "We have noted your concern about settlement TXN-9901. Our merchant operations team will check the batch status and update you on the expected settlement time through official channels.",
+      "human_review_required": false,
+      "confidence": 0.9,
+      "reason_codes": [
+        "merchant_settlement_delay"
+      ]
+    }
+  },
+  {
+    "id": "SAMPLE-10",
+    "used_llm": false,
+    "input": {
+      "ticket_id": "TKT-010",
+      "complaint": "I paid my electricity bill 850 taka but it deducted twice from my account. Please check, I only paid once.",
+      "language": "en",
+      "channel": "in_app_chat",
+      "user_type": "customer",
+      "transaction_history": [
+        {
+          "transaction_id": "TXN-10001",
+          "timestamp": "2026-04-14T08:15:30Z",
+          "type": "payment",
+          "amount": 850,
+          "counterparty": "BILLER-DESCO",
+          "status": "completed"
+        },
+        {
+          "transaction_id": "TXN-10002",
+          "timestamp": "2026-04-14T08:15:42Z",
+          "type": "payment",
+          "amount": 850,
+          "counterparty": "BILLER-DESCO",
+          "status": "completed"
+        }
+      ]
+    },
+    "output": {
+      "ticket_id": "TKT-010",
+      "relevant_transaction_id": "TXN-10002",
+      "evidence_verdict": "consistent",
+      "case_type": "duplicate_payment",
+      "severity": "high",
+      "department": "payments_ops",
+      "agent_summary": "Customer reports a duplicate charge; TXN-10002 appears to be the duplicate of an identical payment.",
+      "recommended_next_action": "Verify the duplicate with payments_ops. If the biller confirms a single charge, follow the reversal process for TXN-10002.",
+      "customer_reply": "We have noted the possible duplicate payment for transaction TXN-10002. Our payments team will verify with the biller and any eligible amount will be returned through official channels. Please never share your PIN, OTP, or password with anyone.",
+      "human_review_required": true,
+      "confidence": 0.9,
+      "reason_codes": [
+        "duplicate_payment",
+        "biller_verification_required"
+      ]
+    }
+  }
+]
